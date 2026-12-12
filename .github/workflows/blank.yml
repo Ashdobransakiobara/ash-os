@@ -5,7 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q AshdobranLauncher.zip
+      - name: Unzip newest project zip
+        run: |
+          Z=$(ls AshdobranLauncher*.zip | sort -V | tail -n 1)
+          echo "Using $Z"
+          unzip -q "$Z"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
